@@ -1,0 +1,7 @@
+# Written by Claude Code at each load: the API's types for the editor.
+.claude-plugin/types/
+
+.DS_Store
+*.log
+*~
+*.swp

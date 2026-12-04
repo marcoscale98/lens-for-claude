@@ -1,0 +1,6 @@
+{
+  "name": "lens-for-claude",
+  "owner": { "name": "marcoscale98" },
+  "metadata": { "description": "Lens for Claude, a Claude Code mod that shows which files and skills the model has read" },
+  "plugins": [{ "name": "lens-for-claude", "source": "./" }]
+}

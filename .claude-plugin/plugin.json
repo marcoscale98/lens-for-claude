@@ -1,0 +1,7 @@
+{
+  "name": "lens-for-claude",
+  "version": "0.1.0",
+  "description": "A pane with the skills the model has opened and a file tree showing how many times each file was read",
+  "author": { "name": "marcoscale98" },
+  "types": "./types/index.d.ts"
+}
