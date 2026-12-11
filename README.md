@@ -23,7 +23,7 @@ claude plugin install lens-for-claude --marketplace marcoscale98/lens-for-claude
 
 In the desktop app, where `/plugin` does not run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `marcoscale98/lens-for-claude`, then **Add plugin**.
 
-The pane opens by itself when a session starts. If you close it, `/lens-for-claude` opens it again.
+The pane stays closed until you ask for it: type `/lens-for-claude` to open it. Reads are counted from the start of the session either way.
 
 ## How reads are counted
 

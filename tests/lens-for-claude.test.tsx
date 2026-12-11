@@ -142,6 +142,28 @@ test('the pane speaks the language Claude Code is set to', async ($, on) => {
   await ui.unmount()
 })
 
+test('the pane opens only when the command asks for it', async ($, on) => {
+  const opened: string[] = []
+  on('session.cwd', () => ({ value: 'C:/proj' }))
+  on('command.register', () => ({ value: { command: 'lens-for-claude' } }))
+  on('ui.open', (_, e) => {
+    opened.push(e.id)
+    return { value: { isPlaced: true } }
+  })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+
+  await $.session.start({ cwd: 'C:/proj', surface: 'desktop', isInteractive: true })
+  expect(opened).toEqual([])
+
+  await $.command.run({
+    command: 'lens-for-claude',
+    args: '',
+    origin: { kind: 'composer' },
+    presentation: { isFullscreen: false, columns: 120 },
+  })
+  expect(opened).toEqual(['lens-for-claude'])
+})
+
 test('skills not opened stay hidden until asked for', async ($, on) => {
   on('session.cwd', () => ({ value: 'C:\\proj' }))
   on('session.usage', () => ({

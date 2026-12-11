@@ -176,7 +176,6 @@ export const register: Register = on => {
     const started = await next(e)
     const t = strings(await refreshLang($))
     await $.command.register({ name: 'lens-for-claude', description: t.commandDescription })
-    void $.ui.open({ id: PANE, title: TITLE })
     await refreshSkills($).catch(() => undefined)
     await backfill($).catch(() => undefined)
 
